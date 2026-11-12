@@ -1,38 +1,56 @@
 #include "lexer.hpp"
+#include <format>
 #include <fstream>
 #include <iostream>
+#include <optional>
 #include <ostream>
 #include <string>
 #include <vector>
 
-enum class TokenType {
-  LEFT_BRACKET,
-  COLON,
-  RIGHT_BRACKET,
-  STRING,
-  INT,
-  BOOL,
-  EMPTY
+struct TokenType {
+  char ch;
+  std::optional<std::string> str;
 };
 
 TokenType Tokenizer(const std::string &token) {
 
-  if (token == "{") {
-    return TokenType::LEFT_BRACKET;
+  std::string subToken;
+
+  if (token.front() == '{') {
+    TokenType t;
+    t.ch = '{';
+
+    return t;
   }
-  if (token == "}") {
-    return TokenType::RIGHT_BRACKET;
+  if (token.front() == '}') {
+    TokenType t;
+    t.ch = '}';
+
+    return t;
   }
-  if (token == ":") {
-    return TokenType::COLON;
-  }
-  if (token == "\"") {
-    return TokenType::STRING;
+  if (token.front() == ' ') {
+    for (char ch : token) {
+      if (std::isspace(static_cast<unsigned char>(ch))) {
+        continue;
+      }
+      subToken += ch;
+
+      if (ch == ':') {
+        break;
+      }
+    }
+
+    TokenType t;
+    t.ch = '"';
+    t.str = subToken;
+    return t;
   }
   // if (token == "{") {return TokenType::LEFT_BRACKET; }
   // if (token == "{") {return TokenType::LEFT_BRACKET; }
 
-  return TokenType::EMPTY;
+  TokenType t;
+  t.ch = ' ';
+  return t;
 }
 
 void LexAnalysis(const std::string FileName) {
@@ -45,23 +63,19 @@ void LexAnalysis(const std::string FileName) {
 
   while (std::getline(JsonFile, jsonText)) {
 
-    switch (Tokenizer(jsonText)) {
-    case TokenType::LEFT_BRACKET:
+    TokenType t;
+    t = Tokenizer(jsonText);
+
+    if (t.ch == '{') {
       lexArray.push_back("LEFT_BRACKET");
-      break;
-    case TokenType::RIGHT_BRACKET:
+    } else if (t.ch == '}') {
       lexArray.push_back("RIGHT_BRACKET");
-      break;
-    case TokenType::COLON:
-      lexArray.push_back("COLON");
-      break;
-    case TokenType::STRING:
-      lexArray.push_back("STRING");
-      break;
-    case TokenType::EMPTY:
+    } else if (t.ch == '"') {
+      std::string fmtString = std::format("STRING({})", t.str.value_or("null"));
+      lexArray.push_back(fmtString);
+    } else if (t.ch == ' ') {
       lexArray.push_back("EMPTY");
-      break;
-    default:
+    } else {
       std::cout << "Invalid char in json file";
       break;
     }
