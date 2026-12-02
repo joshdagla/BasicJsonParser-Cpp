@@ -1,87 +1,46 @@
 #include "lexer.hpp"
-#include <format>
-#include <fstream>
 #include <iostream>
-#include <optional>
-#include <ostream>
 #include <string>
 #include <vector>
 
-struct TokenType {
-  char ch;
-  std::optional<std::string> str;
-};
+std::vector<Token> Lexer::fileLoop() {
+  std::vector<Token> tokens;
+  std::vector<std::string> tokenArr;
 
-TokenType Tokenizer(const std::string &token) {
-
-  std::string subToken;
-
-  if (token.front() == '{') {
-    TokenType t;
-    t.ch = '{';
-
-    return t;
-  }
-  if (token.front() == '}') {
-    TokenType t;
-    t.ch = '}';
-
-    return t;
-  }
-  if (token.front() == ' ') {
-    for (char ch : token) {
-      if (std::isspace(static_cast<unsigned char>(ch))) {
-        continue;
-      }
-      subToken += ch;
-
-      if (ch == ':') {
-        break;
-      }
+  for (char ch : fileContent) {
+    if (std::isspace(static_cast<unsigned char>(ch))) {
+      continue;
     }
 
-    TokenType t;
-    t.ch = '"';
-    t.str = subToken;
-    return t;
-  }
-  // if (token == "{") {return TokenType::LEFT_BRACKET; }
-  // if (token == "{") {return TokenType::LEFT_BRACKET; }
-
-  TokenType t;
-  t.ch = ' ';
-  return t;
-}
-
-void LexAnalysis(const std::string FileName) {
-
-  std::string jsonText;
-
-  std::ifstream JsonFile(FileName);
-
-  std::vector<std::string> lexArray;
-
-  while (std::getline(JsonFile, jsonText)) {
-
-    TokenType t;
-    t = Tokenizer(jsonText);
-
-    if (t.ch == '{') {
-      lexArray.push_back("LEFT_BRACKET");
-    } else if (t.ch == '}') {
-      lexArray.push_back("RIGHT_BRACKET");
-    } else if (t.ch == '"') {
-      std::string fmtString = std::format("STRING({})", t.str.value_or("null"));
-      lexArray.push_back(fmtString);
-    } else if (t.ch == ' ') {
-      lexArray.push_back("EMPTY");
+    Token token;
+    if (ch == '{') {
+      token.t = TokenType::LEFT_BRACKET;
+      tokenArr.push_back("LEFT_BRACKET");
+    } else if (ch == '}') {
+      token.t = TokenType::RIGHT_BRACKET;
+      tokenArr.push_back("RIGHT_BRACKET");
+    } else if (ch == ':') {
+      token.t = TokenType::COLON;
+      tokenArr.push_back("COLON");
+    } else if (ch == ',') {
+      token.t = TokenType::COMMA;
+      tokenArr.push_back("COMMA");
     } else {
-      std::cout << "Invalid char in json file";
-      break;
+      token.t = TokenType::INVALID;
+      tokenArr.push_back("INVALID");
     }
-  };
 
-  for (int i = 0; i < lexArray.size(); i++) {
-    std::cout << lexArray[i] << std::endl;
+    tokens.push_back(token);
   }
+
+  Token endToken;
+  endToken.t = TokenType::END;
+  tokens.push_back(endToken);
+  tokenArr.push_back("END");
+
+  for (const std::string &str : tokenArr) {
+    std::cout << str << '\n';
+  }
+
+  return tokens;
 }
