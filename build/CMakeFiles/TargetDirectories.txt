@@ -1,3 +1,0 @@
-/home/joshd/Projects/JsonParser/build/CMakeFiles/parser.dir
-/home/joshd/Projects/JsonParser/build/CMakeFiles/edit_cache.dir
-/home/joshd/Projects/JsonParser/build/CMakeFiles/rebuild_cache.dir
