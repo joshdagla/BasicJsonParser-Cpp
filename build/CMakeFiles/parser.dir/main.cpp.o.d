@@ -1,5 +1,6 @@
 CMakeFiles/parser.dir/main.cpp.o: \
  /home/joshd/Projects/JsonParser/main.cpp /usr/include/stdc-predef.h \
+ /home/joshd/Projects/JsonParser/analyzer.hpp \
  /home/joshd/Projects/JsonParser/lexer.hpp /usr/include/c++/16/cstddef \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++config.h \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/os_defines.h \
@@ -111,7 +112,14 @@ CMakeFiles/parser.dir/main.cpp.o: \
  /usr/include/c++/16/bits/stl_uninitialized.h \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
- /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/fstream \
+ /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/map \
+ /usr/include/c++/16/bits/stl_tree.h \
+ /usr/include/c++/16/ext/aligned_buffer.h \
+ /usr/include/c++/16/bits/node_handle.h \
+ /usr/include/c++/16/bits/stl_map.h \
+ /usr/include/c++/16/bits/stl_multimap.h /usr/include/c++/16/variant \
+ /usr/include/c++/16/bits/monostate.h \
+ /usr/include/c++/16/bits/parse_numbers.h /usr/include/c++/16/fstream \
  /usr/include/c++/16/istream /usr/include/c++/16/ios \
  /usr/include/c++/16/bits/ios_base.h /usr/include/c++/16/ext/atomicity.h \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr.h \
@@ -160,9 +168,7 @@ CMakeFiles/parser.dir/main.cpp.o: \
  /usr/include/c++/16/bits/shared_ptr.h \
  /usr/include/c++/16/bits/shared_ptr_base.h \
  /usr/include/c++/16/bits/allocated_ptr.h \
- /usr/include/c++/16/bits/refwrap.h \
- /usr/include/c++/16/ext/aligned_buffer.h \
- /usr/include/c++/16/ext/concurrence.h \
+ /usr/include/c++/16/bits/refwrap.h /usr/include/c++/16/ext/concurrence.h \
  /usr/include/c++/16/bits/shared_ptr_atomic.h \
  /usr/include/c++/16/bits/atomic_base.h \
  /usr/include/c++/16/bits/atomic_lockfree_defines.h \

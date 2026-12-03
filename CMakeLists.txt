@@ -1,6 +1,11 @@
 cmake_minimum_required(VERSION 3.18)
+project(JsonParser LANGUAGES CXX)
 
-project(JsonParser)
+set(CMAKE_CXX_STANDARD 20)
+
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(parser)
 
@@ -8,4 +13,5 @@ target_sources(parser
   PRIVATE
     main.cpp
     lexer.cpp
+    analyzer.cpp
 )

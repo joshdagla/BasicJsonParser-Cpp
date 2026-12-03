@@ -137,6 +137,30 @@ test_prep/all: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/all
 .PHONY : test_prep/all
 
+analyzer.o: analyzer.cpp.o
+.PHONY : analyzer.o
+
+# target to build an object file
+analyzer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/parser.dir/build.make CMakeFiles/parser.dir/analyzer.cpp.o
+.PHONY : analyzer.cpp.o
+
+analyzer.i: analyzer.cpp.i
+.PHONY : analyzer.i
+
+# target to preprocess a source file
+analyzer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/parser.dir/build.make CMakeFiles/parser.dir/analyzer.cpp.i
+.PHONY : analyzer.cpp.i
+
+analyzer.s: analyzer.cpp.s
+.PHONY : analyzer.s
+
+# target to generate assembly for a file
+analyzer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/parser.dir/build.make CMakeFiles/parser.dir/analyzer.cpp.s
+.PHONY : analyzer.cpp.s
+
 lexer.o: lexer.cpp.o
 .PHONY : lexer.o
 
@@ -194,6 +218,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... parser"
+	@echo "... analyzer.o"
+	@echo "... analyzer.i"
+	@echo "... analyzer.s"
 	@echo "... lexer.o"
 	@echo "... lexer.i"
 	@echo "... lexer.s"

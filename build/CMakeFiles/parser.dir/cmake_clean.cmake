@@ -1,5 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/parser.dir/link.d"
+  "CMakeFiles/parser.dir/analyzer.cpp.o"
+  "CMakeFiles/parser.dir/analyzer.cpp.o.d"
   "CMakeFiles/parser.dir/lexer.cpp.o"
   "CMakeFiles/parser.dir/lexer.cpp.o.d"
   "CMakeFiles/parser.dir/main.cpp.o"

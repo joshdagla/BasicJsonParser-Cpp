@@ -1,2 +1,55 @@
-# Ignore all test json files
-*.json
+# Build directories (out-of-source builds)
+build/
+cmake-build-*/
+out/
+
+# CMake generated files & caches
+CMakeLists.txt.user
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_CPack_Packages/
+_deps/
+CMakeUserPresets.json
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Package managers & cache
+vcpkg_installed/
+.cache/
+
+# Common IDEs & OS files (optional, remove if tracked by team)
+.vscode/
+.vs/
+.idea/
+.DS_Store

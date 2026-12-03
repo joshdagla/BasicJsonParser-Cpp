@@ -30,9 +30,13 @@ public:
     pos = p;
   }
 
+  char peek(size_t);
+
+  void advance();
+
   std::vector<Token> fileLoop();
 
 private:
   std::string fileContent;
-  size_t pos = 0;
+  size_t pos;
 };
